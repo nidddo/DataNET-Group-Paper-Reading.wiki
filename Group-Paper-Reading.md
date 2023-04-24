@@ -50,10 +50,10 @@ ekya的核心组建：
 
 ## 2023.4.18
 
-###Longke Hu;Aixin Sun;Yong Liu.Your neighbors affect your ratings: on geographical neighborhood influence to rating prediction[A].SIGIR '14: Proceedings of the 37th international ACM SIGIR conference on Research & development in information retrieval[C],2014
+### Longke Hu;Aixin Sun;Yong Liu.Your neighbors affect your ratings: on geographical neighborhood influence to rating prediction[A].SIGIR '14: Proceedings of the 37th international ACM SIGIR conference on Research & development in information retrieval[C],2014
 介绍人：王少斌
 
-####主要内容
+#### 主要内容
 本文利用Yelp上的商业评论数据，对商业评级预测进行了研究。通过数据分析观察到，无论企业的类别如何，企业的评级与其邻居的评级之间都存在微弱的正相关关系。基于这一观察，本文假设用户对企业的评级是由企业的内在特征及其地理邻居的外在特征决定的，并使用这两个潜在因素来模拟业务。实验表明，通过结合地理邻域的影响，比包括Biased MF、SVD++和social MF在内的最先进的模型实现了低得多的预测误差。通过结合来自业务类别和评论内容的影响，预测误差进一步减小。
 
 通过数据分析，作者观察到一家企业的平均评级与其邻居的平均评级呈弱相关，并且评级中的弱正相关与企业和其邻居的类别无关。
