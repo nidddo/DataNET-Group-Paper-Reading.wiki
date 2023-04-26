@@ -49,7 +49,7 @@ ekya的核心组建：
 
 ## 2023.4.18
 
-### Longke Hu;Aixin Sun;Yong Liu.Your neighbors affect your ratings: on geographical neighborhood influence to rating prediction[A].SIGIR '14: Proceedings of the 37th international ACM SIGIR conference on Research & development in information retrieval[C],2014
+### {Hu14}Longke Hu;Aixin Sun;Yong Liu.Your neighbors affect your ratings: on geographical neighborhood influence to rating prediction[A].SIGIR '14: Proceedings of the 37th international ACM SIGIR conference on Research & development in information retrieval[C],2014
 介绍人：王少斌
 
 #### 主要内容
