@@ -1,6 +1,6 @@
 # Example
 ## 2022.08.13
-### {Ribeiro16} Marco Tulio Ribeiro, Sameer Singh, and Carlos Guestrin. "Why Should I Trust You?": Explaining the Predictions of Any Classifier. KDD '16.
+### {Ribeiro16} Marco Tulio Ribeiro, Sameer Singh, and Carlos Guestrin. "Why Should I Trust You?": Explaining the Predictions of Any Classifier. KDD '16. {一作姓氏+年份} 作者列表. 文章标题. 会议/期刊简称'发表年份.
 介绍人：黄妮朵
 
 #### 主要内容
