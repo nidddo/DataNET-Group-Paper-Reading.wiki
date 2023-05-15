@@ -1,6 +1,6 @@
 # Example
 ## 2022.08.13
-### {Ribeiro16} Marco Tulio Ribeiro, Sameer Singh, and Carlos Guestrin. "Why Should I Trust You?": Explaining the Predictions of Any Classifier. KDD '16. {一作姓氏+年份} 作者列表. 文章标题. 会议/期刊简称'发表年份.
+### Marco Tulio Ribeiro, Sameer Singh, and Carlos Guestrin. "Why Should I Trust You?": Explaining the Predictions of Any Classifier. KDD '16. 作者列表. 文章标题. 会议/期刊简称'发表年份.
 介绍人：黄妮朵
 
 #### 主要内容
@@ -126,5 +126,27 @@ DP-CroSUE利用混合差分隐私机制和新的嵌入模型，更好地在保�
 ### Marco Morik,Ashudeep Singh,Jessica Hong,Thorsten Joachims,Controlling Fairness and Bias in Dynamic Learning-to-Rank,SIGIR ’20, July 25–30, 2020, Virtual Event, China.
 介绍人：王乐祺
 
-#### 主要内容
+#### 主要内容https://github.com/nidddo/MSN-Group-Paper-Reading/wiki/Group-Paper-Reading/_history
 针对当前learning to rank 算法中的富者愈富问题和不公平问题提出了一个算法修正。（具体模型稍后补）
+
+
+## 2023.5.3
+
+### Leigang Qu, Meng Liu, Jianlong Wu, Zan Gao, Liqiang Nie. Dynamic Modality Interaction Modeling for Image-Text Retrieval. SIGIR'21.
+介绍人：黄妮朵
+
+#### 主要内容
+这篇文章关注图像文本检索任务，提出了一个用于图像文本检索的统一模态交互建模框架，称为DIME。具体来说，文章首先设计了四种类型的单元来执行不同的内部交互操作和用于路由学习的动态路由器；随后，文章引入了一种用于路径决策的语义路径一致性正则化方法。最后，文章使用两个benchmark数据集对所设计的DIME框架进行了实验研究，实验证明DIME模型具有一定的可用性与超越baseline模型的准确性。
+- Image-Text Retrieval任务是一种非常经典的多模态感知于交互任务，目前已延伸出非常丰富的下游任务、越来越受到学界与工业界的关注。图像文本信息检索任务往往需要合理地解决下述两个问题：
+    - Intra-Modal Reasoning
+    - Cross-Modal Alignment\然而，现有的方法往往深度依赖于对于特定数据集特征的处理于label标注，或者使用静态的结构，使得即便面对最简单的图片，模型的推断过程仍然十分冗杂。
+- 文章关注到了现有的问题，设计了一种基于四个单元cell与动态路由组建的方式，更好地模拟人脑处理图像/文本信息的直觉、以解决上述两个challenge：
+    - Rectified Identity Cell，人往往关注图片/文本的部分片段，模仿这一过程，使用ReLU函数使用突出关键部位的影响、排除无效冗余信息的干扰。
+    - Intra-Modal Reasoning Cell，捕捉模态内部局部的语义依赖，参考Attention is all you need. 设计了一种multi-head self-attention mechanism。
+    - Global-Local Guidance Cell，使用一种模态的全局信息来调节另一模态的局部学习。
+    - Cross-Modal Refinement Cell，为了进一步弥合语义差距并丰富表示，通过探索局部局部跨模态交互来细化片段特征。
+    - Soft Router，网络的每一层都有由上述四个cell组成，作者在此设计了一个soft router以调节cell信息的输入方向。
+
+
+#### Takeaways
+文章设计了一个动态的神经网络结构，在提高网络处理效率的同时，也对网络的学习能力进行了提升。
