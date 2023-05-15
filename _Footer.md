@@ -1,0 +1,1 @@
+Marco Morik,Ashudeep Singh,Jessica Hong,Thorsten Joachims,Controlling Fairness and Bias in Dynamic Learning-to-Rank,SIGIR ’20, July 25–30, 2020, Virtual Event, China.
