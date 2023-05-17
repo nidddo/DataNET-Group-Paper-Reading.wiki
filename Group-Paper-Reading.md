@@ -126,7 +126,7 @@ DP-CroSUE利用混合差分隐私机制和新的嵌入模型，更好地在保�
 ### Marco Morik,Ashudeep Singh,Jessica Hong,Thorsten Joachims,Controlling Fairness and Bias in Dynamic Learning-to-Rank,SIGIR ’20, July 25–30, 2020, Virtual Event, China.
 介绍人：王乐祺
 
-#### 主要内容https://github.com/nidddo/MSN-Group-Paper-Reading/wiki/Group-Paper-Reading/_history
+#### 主要内容
 针对当前learning to rank 算法中的富者愈富问题和不公平问题提出了一个算法修正。
 
 一.问题描述
