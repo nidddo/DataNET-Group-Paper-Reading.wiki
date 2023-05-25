@@ -183,3 +183,25 @@ DP-CroSUE利用混合差分隐私机制和新的嵌入模型，更好地在保�
 
 #### Takeaways
 文章设计了一个无监督的方法，在新账户注册时便可检测是否是虚假账户，并对于有噪音标签的数据集也能得出相比于传统方法更好的性能。
+
+
+
+## 2023.5.23
+
+### Kaiting Lai, Yinong Long, Bowen Wu, Ying Li, and Baoxun Wang. 2022. Semorph: A Morphology Semantic Enhanced Pre-trained Model for Chinese Spam Text Detection. In Proceedings of the 31st ACM International Conference on Information &amp; Knowledge Management (CIKM '22)
+介绍人：刘柯兵
+
+#### 主要内容：
+中文垃圾文本检测对于社交媒体至关重要，基于汉字字形的多样性，垃圾邮件发送者经常将垃圾邮件内容包装成视觉上相似的文本以欺骗模型，但确保人们理解。本文提出：将人类对这些垃圾文本的认知本质引入到检测模型中，通过设计一个预训练模型，从零开始学习汉字的形态语义并表示其上下文含义；此外，结合能够捕捉汉语形态特征的预训练模型，引入了一种新的数据扰动方法，增强模型对对抗性样本的鲁棒性。模型的主要结构如下：
+
+1、text2image输入层：以图像输入作为字形的输入，将单个汉字转化为单通道灰度图像，得到表示字符的图像向量；
+2、character representing：用若干个cnn和最大池化层处理输入的图像向量，得到表示字符嵌入的embedding向量；
+3、contextual representing：利用transformers的多头注意力机制对整个句子进行表示；
+4、binary classification：最后对输入的句子向量进行二分类，判断文本是否为垃圾文本；
+
+在输入层加入数据扰动：根据输入层得到的像素矩阵，通过计算余弦相似性，找到视觉上最相近的字符，以一定概率进行替换，以增强模型的泛化能力；
+
+在数据集上的验证证明了模型在垃圾文本检测问题上的高效性与鲁棒性，通过预训练和微调，适用于该类其它的下游任务；
+
+#### Takeaways
+文章设计了一个完全基于字形的文本表示与处理方法，用于对强对抗性的垃圾文本的筛选与检测；通过预训练与微调模型，并加入数据扰动提高模型的鲁棒性，适用于各种垃圾文本检测的下游任务；
