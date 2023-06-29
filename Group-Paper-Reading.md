@@ -226,7 +226,7 @@ DP-CroSUE利用混合差分隐私机制和新的嵌入模型，更好地在保�
 
 ## 2023.6.21
 
-### Neuron Campaign for Initialization Guided by Information Bottleneck Theory. (CIKM' 21)
+### Haitao Mao et, al. Neuron Campaign for Initialization Guided by Information Bottleneck Theory.  (CIKM' 21) 
 介绍人：刘柯兵
 
 #### 主要内容
