@@ -317,7 +317,8 @@ ESG以多变量时间序列作为输入，分别经历不同时间尺度的学�
 3. 包含k-d树选择机制的联邦学习架构：每轮联邦学习收集客户端模型参数后，根据模型权重在服务器构建k-d树。遍历k-d树上每一个模型，以平均模型距离和为标准选择其中M个最集中的模型作为本轮聚合的来源，然后将聚合得到的全局模型发送回客户端。
 
 实验设计：
-* 优越性设计：定义了Metrics IoU，以Standalone, Standalone+, FedAvg, FedCor, FedProx为Baseline，对比不同IoU阈值下的平均精确度和平均回归，AutoFed表现均优于其他Baseline。同时设计了跨域健壮性（不同传感器组合、不同天气情况）、消融实验、超参数选择讨论（如何选择pth和客户端子集的大小）的实验。
+* 优越性设计：定义了Metrics IoU，以Standalone, Standalone+, FedAvg, FedCor, FedProx为Baseline，对比不同IoU阈值下的平均精确度和平均回归，AutoFed表现均优于其他Baseline。
+* 同时设计了跨域健壮性（不同传感器组合、不同天气情况）、消融实验、超参数选择讨论（如何选择pth和客户端子集的大小）的实验。
 
 #### Takeaways
 
