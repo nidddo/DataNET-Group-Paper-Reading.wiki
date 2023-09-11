@@ -426,3 +426,27 @@ ESG以多变量时间序列作为输入，分别经历不同时间尺度的学�
 #### Takeaways
 
 本篇文章基于嵌入式小设备上运行深度学习模型任务的研究方向，提出了新型架构AgileNN，结合云端推理和本地推理保证推理准确率，引入XAI工具完成特征重要性判断。在图像识别任务上超越了所有传统方法以及SOTA的NN Partitioning方法，具有很高的鲁棒性，对设备的计算能力、内存大小等兼容性很强，具有较强的工业价值。
+
+## 2023.9.6
+
+### Shibal Ibrahim, Wenyu Chen, Hussein Hazimeh, Natalia Ponomareva, Zhe Zhao, and Rahul Mazumder. 2023. COMET: Learning Cardinality Constrained Mixture of Experts with Trees and Local Search. In Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '23). Association for Computing Machinery, New York, NY, USA, 832–844. 
+介绍人：杨佩青
+
+#### 主要内容
+主流的Sparse MoE采用的是top-k门去为每个sample筛选不同的专家。但是top-k gate的结果并不确定，并可能达到局部最优解。该论文提出了一种优化门，基于决策树的方式达到基数约束，可选区小于等于k个的专家。同时提出了一种基于本地搜索的方式，优化用于sparse MoE的各种门，避免达到局部最优解或者最终结果不收敛。
+
+对于基数k创建k个不同的决策树，sample从根节点开始，中间节点根据不同的sample会计算出走向其左子树与右子树的概率，对于每个叶子节点（即专家）都能生成走向其的概率。
+由于决策树采用hyperplane splits，作者采用了一种激活函数，使每个决策树选取的expert概率{Pr(E1)...Pr(En)}为离散的，然后采取entropy regularization将离散的转为one-hot表达形式，并由此提取出最终的训练函数。保证再技术限制的情况下，依旧可以采用一阶的训练方式，如SGD。
+
+由于该基于树的门有概率面临局部最优解。为此作者引入了local search思想，采用一个排列组合矩阵P与门函数相乘，达成改变expert顺序的效果。在绝大多数情况下，1-10个epoch内，P可与expert以及gate一起训练，并获取到一个相对最优的P。再在P确定后，继续训练MoE基础模型。
+
+该基于树的基数限制的稀疏MoE可以用于不同领域，比如NLP，推荐系统与CV，在每个领域中，提出的基于树的门相比于传统top-k/hash等门都有所提升。基于local search的优化方案也在一定程度上优化了门。
+
+#### Takeaways
+
+本篇文章的创新点易于理解，结合清晰的树形结构可以使专家的选择赋有可解释性，基数限制的条件也让每个sample有更多空间选择合适的小于等于k个专家。与此同时也提供了一些将连续输出转化成离散输出的激活函数与归一化方式，值得借鉴。
+
+
+
+
+
