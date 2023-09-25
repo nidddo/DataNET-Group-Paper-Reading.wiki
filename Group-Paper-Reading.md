@@ -465,6 +465,7 @@ ESG以多变量时间序列作为输入，分别经历不同时间尺度的学�
 ## 2023.9.20
 
 ### Ma Z, Sun A, Yuan Q, et al. Topic-driven reader comments summarization[C]//Proceedings of the 21st ACM international conference on Information and knowledge management. 2012: 265-274.
+介绍人：刘柯兵
 
 #### 主要内容
 
