@@ -496,3 +496,27 @@ MMR的思想是计算每条评论与中心点的相关性（cosine）；RL加权
 #### Takeaways
 
 文章提出关注网页评论与被评论文章的主题相关性，并根据具体问题改进LDA模型解决这一问题，在想法和方法上具有创新性。
+
+## 2023.9.30
+
+### Xuanlei Chen, Yan Zhao, and Kai Zheng. 2022. Task Publication Time Recommendation in Spatial Crowdsourcing. In Proceedings of the 31st ACM International Conference on Information &amp; Knowledge Management (CIKM '22). 
+介绍人：罗俊韬
+
+#### 主要内容
+
+针对Crowdsourcing中的Task Assignment问题，创新性地从任务发布者视角提出解决方案：根据历史发布次序，使用Transformer Self-attention机制来捕获任务发布序列的多视角关系，预测一个建议发布时间，并且对建议发布时间内的发布的任务采用MCMF/贪心算法分配worker，打到了更优化地解决Crowdsourcing中Task Assignment问题的效果。
+
+框架设计：
+- Data Source：以通过历史任务发布序列数据获得的请求者-任务交互数据和请求者-时隙交互数据为输入，首先构建了两个图神经网络，即请求者任务和请求者时隙图神经网络作为后续模型输入。
+- Task Publication Time Recommendation（TPTR）：包括三个主要部分：任务相关表示学习、多视角关系学习和任务发布时间预测。使用交叉图神经网络来学习与任务相关的表征（包括任务embedding、任务发布时隙embedding和任务请求者embedding）。接下来，采用Transformer的self-attention机制，找到具有位置编码的任务发布序列的多视角关系，并得到它们的embedding。最后构建了一个全连接层，通过将任务发布序列的表示和相应的任务请求者的连接作为融合嵌入来预测任务发布时间。
+- Task Assignment：根据预测出的任务发布时间，计算每个任务对应的可用工人集（AWS），然后分别采取朴素贪心算法和最小开销最大流（MCMF）算法为每个任务分配工人，计算最终的任务完成比。
+
+实验设计：
+- 数据集：一个真实的社交媒体数据集Gowalla，这是一个从基于位置的社交网络收集的开源签到数据集。为适配论文研究的问题定义，对数据集数据在符合统计学规律的情况下做了一定的补充。
+- 实验内容：
+  - 消融实验：将TPTR部分不同组件排列组合作为基线，测试各组件重要性以及TPTR的性能。体现出框架各组件的重要性以及TPTR优秀的性能。
+  - 算法比较：对比了任务分配环节的贪心算饭和MCMF算法优劣势，得出MCMF在大部分场景下更优的结论。
+
+#### Takeaways
+
+文章创新性地试图从Crowdsourcing中的任务发布者角度优化Task Assignment问题，即给定任务发布者一个推荐发布时间，再按此时间进行任务分配。文章采取了不同于以往研究仅着眼于工人或任务分配的视角，使用了Transformer和self-attention机制，在自定义数据集上的实验取得了较好效果。
