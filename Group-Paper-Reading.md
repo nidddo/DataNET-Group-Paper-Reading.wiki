@@ -520,3 +520,27 @@ MMR的思想是计算每条评论与中心点的相关性（cosine）；RL加权
 #### Takeaways
 
 文章创新性地试图从Crowdsourcing中的任务发布者角度优化Task Assignment问题，即给定任务发布者一个推荐发布时间，再按此时间进行任务分配。文章采取了不同于以往研究仅着眼于工人或任务分配的视角，使用了Transformer和self-attention机制，在自定义数据集上的实验取得了较好效果。
+
+
+## 2023.10.11
+### Kibum Kim, Dongmin Hyun, Sukwon Yun, and Chanyoung Park. 2023. MELT: Mutual Enhancement of Long-Tailed User and Item for Sequential Recommendation. In Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '23).
+介绍人：杨佩青
+
+#### 主要内容
+该论文主要提出一种普适的方法，以减轻用户和物品的长尾效应对顺序推荐系统的影响。当前只有单独针对于用户或者物品的长尾效应的模型，而把这两个维度结合起来的模型却近乎没有。实验也证实当前单纯地把针对这两个维度的模型结合起来的方式甚至会对推荐效果有些许恶化。在此基础上，作者提出一种encoder-generator结构用于减轻用户和物品的长尾效应。
+
+在数据预处理上，将用户和物品采用encoder（可以用随意一个encoder）将某个用户的物品顺序序列表示为d维。模型则分为模型分为两个分支，一个为用户分支，一个为物品分支。
+
+用户分支的数据经过encoder后再通过一个generator生成一个用户的表达。为了使得该generator同样适用于尾部的用户，作者仅采用头部用户进行训练。并且只采用头部用户的部分序列作为输入。再将部分顺序序列通过generator得到的值与原始数据（完整的序列）通过encoder得到的数组取差值作为损失函数，以便使该generator有能力通过用户部分的数据得到一个完整的序列。而尾部用户的特征则可以以通过generator得到的数组与原始数据*影响系数相加得到。
+
+同样的，物品分支采用的表达为到某个物品i为止的所有顺序序列的集合。与用户分支的思路相同，仅采用头部物品的顺序序列偏序集用于训练，得到一个物品generator，以用于表达尾部物品的特征。
+
+得到两个分支的原始generator后，作者将通过物品generator得到的尾部物品的表达用于表达用户分支中用户序列中的尾部物品。再将用户generator后得到的尾部用户序列用于物品的偏序集中。以此循环迭代，将物品与用户两个维度结合在一起进行训练。
+
+同时，作者也采用了课程学习（curriculum learning）的方式，由完整的头部用户/物品数据开始，再不断减少数据大小，以便通过少量的数据也能达到预期的效果。
+
+#### Takeaways
+该论文的创新点在于他提出了一种直观且普适的方法能适用于任何顺序推荐模型。虽然结构设计和训练都是非常直观的，但是也对大部分顺序推荐模型在不同领域的表现有些许提升。
+
+
+
