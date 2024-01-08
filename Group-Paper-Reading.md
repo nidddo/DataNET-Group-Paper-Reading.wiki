@@ -626,6 +626,16 @@ MMR的思想是计算每条评论与中心点的相关性（cosine）；RL加权
 
 两周为一个时间段，使用t-test和Cohen's d计算变化显著性。
 
+## 2023.11.21
+
+### Simplicial closure and higher-order link prediction. Austin R. Benson, Rediet Abebe, Michael T. Schaub, Ali Jadbabaie, and Jon Kleinberg. Proceedings of the National Academy of Sciences (PNAS), 2018.
+
+介绍人：黄妮朵
+
+#### 主要内容
+
+#### Takeaway
+
 ## 2023.11.29
 
 ### Grover A, Leskovec J. node2vec: Scalable feature learning for networks[C]//Proceedings of the 22nd ACM SIGKDD international conference on Knowledge discovery and data mining. 2016: 855-864.
@@ -710,8 +720,14 @@ Recformer框架：
 
 该文章将描述物体的文字转化为键值对最终变成一条text作为输入这一想法比较新颖，设计recformer的过程也让我认识到了transformer的能力，也对预训练和微调的详细过程也有了更深入的了解。
 
+## 2023.12.27
 
+### Sun, X., Cheng, H., Liu, B., Li, J., Chen, H., Xu, G., & Yin, H. (2023). Self-Supervised Hypergraph Representation Learning for Sociological Analysis. IEEE Transactions on Knowledge and Data Engineering, 35(11), 11860–11871. https://doi.org/10.1109/TKDE.2023.3235312
 
+介绍人：黄妮朵
 
+#### 主要内容
+
+#### Takeaway
 
 
