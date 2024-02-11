@@ -18,3 +18,38 @@
 #### Takeaways
 
 本文创新点有二：动态图的构建方法与节点更新方法，包括了user和item的历史信息在内，以及节点发生交互的时序信息；社区探索与信息传递，实质上也是动态的，随交互的发生不断调整社区结构。另外本文的实验设计非常值得学习，设置了丰富的case study来印证本文提出的挑战的合理性与迫切性，使文章的方法与创新点更有支撑。
+
+
+## 2024.2.7
+
+### Zhankui He, Zhouhang Xie, Rahul Jha, Harald Steck, Dawen Liang, Yesu Feng, Bodhisattwa Prasad Majumder, Nathan Kallus, and Julian Mcauley. 2023. Large Language Models as Zero-Shot Conversational Recommenders. In Proceedings of the 32nd ACM International Conference on Information and Knowledge Management (CIKM '23). Association for Computing Machinery, New York, NY, USA, 720–730. https://doi.org/10.1145/3583780.3614949
+介绍人：文雯
+
+#### 主要内容
+
+在这项工作中，作者提出将大语言模型用作zero-shot对话推荐系统。然后在实验中对LLMs的推荐能力进行研究。作者把在这项研究中的详细贡献分成三个方面，数据、评估和分析。
+
+- 背景：目前大模型在推荐领域的应用，都是把用户过去的行为（比如用户之前的点击） 作为输入，对话推荐场景中有更多的自然语言互动的情况没有被考虑。
+
+- 数据：现有数据集的不足：现有数据集中的对话内容是由许多不同的人合作产生的，不是真实的、自然的对话，可能不能完全反映真实对话中的各种情境和动态。新数据集为Reddit上爬取的真实场景下的对话。
+
+- 评估：
+定义：repeated item：之前出现在对话轮次中过；new item：未提到过的。
+指标：Recall@K度量了在给定K个推荐的情况下，有多少个真正的相关项目被模型正确地推荐出来。
+发现：1、在零-shot设置中，大语言模型超过微调过的CRS模型表现。2、GPT好于开源模型。3、LLM可能会生成超出数据集的物品名称，但很少产生虚构的推荐。
+
+- 分析：
+模型知识分类：
+把大模型能运用在CRS(conversation recommend system)中的知识分成两种：Collaborative knowledge协作知识、Content/context knowledge内容/上下文知识。
+实验中将LLMs的协作知识定义为使用对话背景中提到的item来进行准确推荐的能力。
+实验中将LLMs的内容/上下文知识定义为根据除了提到item之外的所有其他对话输入进行准确推荐的能力，例如上下文描述、提及的类型和导演名称。
+消融实验：
+为了理解LLMs如何使用这两种类型的知识，给定原始的对话上下文S，作者使用以下三种不同的策略对S进行扰动，然后重新查询LLMs。
+• S0（原始）：使用原始的对话上下文。
+• S1（仅物品）：保留提到的物品，并删除对话上下文中的所有自然语言描述。
+• S2（已删除物品）：删除提到的物品，但保留对话上下文中的其他内容。
+• S3（物品随机）：将对话上下文中提到的物品替换为从该数据集的项目集I中均匀抽样的项目，以消除S2对句子语法结构的潜在影响。
+发现：4、LLMs主要依赖内容/上下文知识来进行推荐。5、基于GPT的LLMs拥有比现有的CRS更好的内容/上下文知识。6、LLMs在协作知识方面相对较弱，不如现有的CRS。7、Reddit提供比其他两个CRS数据集更丰富的内容/上下文信息。8、对于当前的模型，协作信息不足以提供令人满意的推荐。9、协作信息可能取决于数据集或平台。10、LLM的推荐受到了CRS中的流行度偏见的影响。11、LLM的推荐表现对地理区域很敏感。
+
+#### Takeaways
+从数据、评估、分析三个角度给出11个findings，定义了repeated item和new item，通过消融实验对比得到一系列发现。
