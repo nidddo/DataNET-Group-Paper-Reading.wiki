@@ -106,9 +106,7 @@ Carlsten et al.在他们的工作中提出一个mining gap存在的猜想：用�
 #### 主要内容
 针对目前社交机器人检测领域存在的特征操纵行为和机器人处于多样化社区的问题背景，提出了BotMoE模型，集成了社区感知和专家混合部分，又通过泛化研究、数据效率研究、消融试验等验证了方法的有效性。
 
-- Framework
-
-将数据分成metadata,text,graph三个模态，分别编码之后，进入对应的专家混合体处理，每个MoE包含n个expert，每个expert负责分析一个特定的Twitter社区，处理得到的三个矩阵，最后通过一个专家融合层整合这三种信息源，评估不同模态之间的信息一致性，并对Twitter用户进行分类。
+- Framework:将数据分成metadata,text,graph三个模态，分别编码之后，进入对应的专家混合体处理，每个MoE包含n个expert，每个expert负责分析一个特定的Twitter社区，处理得到的三个矩阵，最后通过一个专家融合层整合这三种信息源，评估不同模态之间的信息一致性，并对Twitter用户进行分类。
   - graph encoder:采用了图神经网络RGCN，使用消息传递机制模拟用户之间的互动(AGGREGATE和UPDATE函数)。
   - textual encoder:用预训练语言模型的RoBERTa和T5作为编码器。
   - metadata encoder:考虑了5个数值特征（关注者数量、关注数、状态数、活跃天数、屏幕名长度）和3个分类元数据特征（是否受保护、是否验证、默认头像），进行z-score标准化。
