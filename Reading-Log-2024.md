@@ -97,3 +97,30 @@ Carlsten et al.在他们的工作中提出一个mining gap存在的猜想：用�
 #### Takeaways
 
 本文灵活利用了指数分布的性质和计算方法，为场景设置、参数分析和仿真计算提供了可靠的简洁的理论参考。
+
+## 2024.3.11
+
+### Liu, Y., Tan, Z., Wang, H., Feng, S., Zheng, Q., & Luo, M. (2023, July). BotMoE: Twitter Bot Detection with Community-Aware Mixtures of Modal-Specific Experts. (SIGIR'23).
+介绍人：文雯
+
+#### 主要内容
+针对目前社交机器人检测领域存在的特征操纵行为和机器人处于多样化社区的问题背景，提出了BotMoE模型，集成了社区感知和专家混合部分，又通过泛化研究、数据效率研究、消融试验等验证了方法的有效性。
+
+- Framework
+将数据分成metadata,text,graph三个模态，分别编码之后，进入对应的专家混合体处理，每个MoE包含n个expert，每个expert负责分析一个特定的Twitter社区，处理得到的三个矩阵，最后通过一个专家融合层整合这三种信息源，评估不同模态之间的信息一致性，并对Twitter用户进行分类。
+  - graph encoder:采用了图神经网络RGCN，使用消息传递机制模拟用户之间的互动(AGGREGATE和UPDATE函数)。
+  - textual encoder:用预训练语言模型的RoBERTa和T5作为编码器。
+  - metadata encoder:考虑了5个数值特征（关注者数量、关注数、状态数、活跃天数、屏幕名长度）和3个分类元数据特征（是否受保护、是否验证、默认头像），进行z-score标准化。
+  - community-aware MoE layer:来自元数据、文本和图模态的用户表示首先被送入一个门控网络G。使用KeepTopK函数，根据输入特征x选择最高的k个门控值。然后输入一个两层的MLP。
+  - expert fusion layer:使用multihead transformer encoder把三个模态的用户表示结合起来实现模态交互，并评估了图、文本、元数据表示的一致性。
+  - training:交叉熵函数、L2正则化、BL平衡损失。
+```Loss = -\sum_{i \in Y} t_i \log y_i + \lambda_1 \sum_{\omega \in \theta} \omega^2 + \lambda_2 \sum_{i \in Y} \sum_{\text{mod} \in \{g, t, m\}} BL(x^\text{mod}_i)```
+- Evaluation
+  - main result:在三个数据集(C-15,TwiBot-20,Twibot-22)上取得了最好的效果(accuracy,f1-score)。
+  - feature manipulation study:在TwiBot-20的测试集中用真实用户的特征替换机器人的特征(10%-100%)，BotMoE和RGT的性能下降最少。
+  - user community study:用T-SNE可视化社区分配结果。
+  - generalization study:使用TwiBot-22基准中的10个子社区来评估BotMoE检测未见社区中机器人的泛化能力，将这些用户社区视为不同的数据折，并检查当在第i个折上训练并在第j个折上测试时BotMoE和baseline模型的准确率。
+  - data efficiency study:随机选择TwiBot-20上10%-100%的数据进行训练，结果显示对于边或标签，从100%的数据到仅提供10%的数据，F1分数的下降保持在2%以内。
+  - ablation study:从community-aware(replace MoE with MLP | fully activated MoE | w/o MoE),modality和modality fusion(mean pooling | max pooling | min pooling | MLP)三个类别进行消融试验。
+
+#### Takeaways
