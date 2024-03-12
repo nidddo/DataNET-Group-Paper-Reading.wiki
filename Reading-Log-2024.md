@@ -115,7 +115,7 @@ Carlsten et al.在他们的工作中提出一个mining gap存在的猜想：用�
   - community-aware MoE layer:来自元数据、文本和图模态的用户表示首先被送入一个门控网络G。使用KeepTopK函数，根据输入特征x选择最高的k个门控值。然后输入一个两层的MLP。
   - expert fusion layer:使用multihead transformer encoder把三个模态的用户表示结合起来实现模态交互，并评估了图、文本、元数据表示的一致性。
   - training:交叉熵函数、L2正则化、BL平衡损失。
-$$$Loss = -\sum_{i \in Y} t_i \log y_i + \lambda_1 \sum_{\omega \in \theta} \omega^2 + \lambda_2 \sum_{i \in Y} \sum_{\text{mod} \in \{g, t, m\}} BL(x^\text{mod}_i)$$$
+$Loss = -\sum_{i \in Y} t_i \log y_i + \lambda_1 \sum_{\omega \in \theta} \omega^2 + \lambda_2 \sum_{i \in Y} \sum_{\text{mod} \in \{g, t, m\}} BL(x^\text{mod}_i)$
 - Evaluation
   - main result:在三个数据集(C-15,TwiBot-20,Twibot-22)上取得了最好的效果(accuracy,f1-score)。
   - feature manipulation study:在TwiBot-20的测试集中用真实用户的特征替换机器人的特征(10%-100%)，BotMoE和RGT的性能下降最少。
