@@ -124,3 +124,26 @@ $Loss = -\sum_{i \in Y} t_i \log y_i + \lambda_1 \sum_{\omega \in \theta} \omega
 
 #### Takeaways
 在构造模型时使用了分而治之的思想，模型验证非常全面，通过混淆矩阵和T-SNE做的泛化实验和社区分布的可视化非常美观。
+
+## 2024.3.18
+
+### Yang, Xuan, Yang Yang, Jintao Su, Yifei Sun, Zhongyao Wang, Shen Fan, Jun Zhang, and Jingmin Chen. 2022. “Who’s Next: Rising Star Prediction via Diffusion of User Interest in Social Networks.” IEEE Transactions on Knowledge and Data Engineering, 1–1.
+介绍人：黄妮朵
+
+#### 主要内容
+
+- 本文定义了一种新的预测问题：Rising Star Prediction Problem，旨在识别未来可能成为畅销品的潜在商品。
+
+- Problem Challenges
+    - Rising Star预测对于不公平推荐、供需平衡和合理分配营销资源等各种目的都很重要。
+    - 由于销售趋势的波动性和外部事件的偶然性，现有的销售预测方法无法有效预测rising star。
+
+- Problem Tackling 
+    - 本文提出了一种名为 RiseNet 的新框架，它结合了用户兴趣在社交网络中的扩散来预测新星。
+    - RiseNet 使用一种耦合机制来捕捉物品和用户兴趣之间的动态相互作用，并使用一种专门设计的基于图神经网络（GNN）的框架来量化用户兴趣。
+
+- 通过在淘宝网的大规模真实数据集上进行实验，证明了所提出的框架的有效性。
+
+#### Takeaways
+
+文章方法较为简单，同时模型效果表现较差。胜在问题定义清晰、文章组织结构呼应，同时在设计模型结构前，用定量分析的方法证明结构设计的有效性。
