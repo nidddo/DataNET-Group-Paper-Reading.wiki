@@ -150,7 +150,7 @@ $Loss = -\sum_{i \in Y} t_i \log y_i + \lambda_1 \sum_{\omega \in \theta} \omega
 
 ## 2024.3.25
 
-### Ribeiro L F R, Saverese P H P, Figueiredo D R. struc2vec: Learning node representations from structural identity[C]//Proceedings of the 23rd ACM SIGKDD international conference on knowledge discovery and data mining. 2017: 385-394.
+### Ribeiro L F R, Saverese P H P, Figueiredo D R. struc2vec: Learning node representations from structural identity. KDD'17
 介绍人：刘柯兵
 
 #### 主要内容
