@@ -57,7 +57,7 @@ S3（物品随机）：将对话上下文中提到的物品替换为从该数据
 
 ## 2024.2.21
 
-Tsabary I, Eyal I. The gap game[C]//Proceedings of the 2018 ACM SIGSAC conference on Computer and Communications Security. 2018: 713-728.（CCS’18)
+### Tsabary I, Eyal I. The gap game[C]//Proceedings of the 2018 ACM SIGSAC conference on Computer and Communications Security. 2018: 713-728.（CCS’18)
 介绍人：刘柯兵
 
 #### 主要内容
