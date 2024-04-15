@@ -168,3 +168,26 @@ $Loss = -\sum_{i \in Y} t_i \log y_i + \lambda_1 \sum_{\omega \in \theta} \omega
 
 文章是硬核的算法类文章。核心亮点有：1、问题发掘独到。对节点结构相似性的缺陷考察准确；2、算法优越。层次地定义了节点结构的相似性，效果较好；3、实验部分优秀。首先对比实验选择很合理，本文正解决了对比实验模型不能解决的问题，其次实验设计很完善，无监督与有监督分别说明了struc2vec不同角度的优越性。
 
+
+## 2024.4.15
+
+### Hou, Z., Liu, X., Cen, Y., Dong, Y., Yang, H., Wang, C., & Tang, J. (2022). GraphMAE: Self-Supervised Masked Graph Autoencoders. Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining, 594–604.
+
+介绍人：黄妮朵
+
+#### 主要内容
+
+文章关注自监督图神经网络方向的发展，自监督方法分为生成式方法与对比式方法，虽然生成式方法在NLP（BERT），CV（MAE）领域已经取得非常好的进展，目前图上的自监督学习，特别是node/graph classification任务，仍然以对比式方法为主。文章首先通过文献review总结了限制GAE（即图上的生成式方法）发展的dilemma，并针对其提出一系列改进方法，并提出改良的GAE模型GraphMAE，文章在三种下游任务中证明了GraphMAE对效果提升的有效性。
+
+**Dilemmas & Improvements**
+- 目前的图生成式模型往往以link重构为自监督任务训练目标，使得之前的GAE模型往往具有较好的图拓扑结构理解能力，但对节点的特征信息缺乏理解。->将生成目标更换为节点特征信息，通过重建节点特征信息的学习训练模型理解能力。
+- 目前的以特征重构为目标的GAE没有关注到节点特征维度往往<<EMBEDDING维度这一特征，容易陷入平凡解。-> 使用[MASK]+[DEMASK] token进行特征丢弃，要求模型以[MASK]节点的邻居信息进行特征重建。
+- MSE指标过于敏感，在训练中最小化到接近零或者很难优化，可能不足以进行有意义的特征重建 -> 使用余弦误差代替，并引入缩放因子，以适应不同的数据集，以不同难度进行特征重建。
+- GAE使用MLP作为decoder，而图节点特征往往是连续变化的，MLP的能力不足 -> 使用GNN代替。
+
+文章在节点分类、图分类、以及迁移学习三个下游任务以及多个真实数据集证明了GraphMAE的有效性。
+
+#### Takeaways
+
+经典GNN结构，图自编码器的重要工作，在大模型时代之前的Graph研究热点，唐杰组代表文章之一，2年citation近300.
+
