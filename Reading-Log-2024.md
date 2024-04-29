@@ -174,8 +174,16 @@ $Loss = -\sum_{i \in Y} t_i \log y_i + \lambda_1 \sum_{\omega \in \theta} \omega
 介绍人：文雯
 
 #### 主要内容
+Accou2vec框架：
+第一步：DANMF算法从输入的社交图中提取出一定数量的社区，将一个大图分割成多个子图，以增强社交网络中子图的同质性。
+第二步：用社区漫游描述一个社区中特定节点受到该社区内外节点的影响。根据社区漫游规则生成漫游序列，输入到图嵌入模型中学习节点的表示。
+第三步：使用传统的机器学习分类器来预测节点的标签。
 
-
+DANMF通过最小化两个目标来进行学习和分解：
+<img width="268" alt="image" src="https://github.com/nidddo/DataNET-Group-Paper-Reading/assets/96348082/b1e9d25b-9e62-492d-beaf-ef3674960fab">
+解码器的目标是通过还原原始邻接矩阵A来学习社区的结构。最小化原始邻接矩阵A和通过非负矩阵分解重构的邻接矩阵之间的差异。这个过程帮助模型捕获社区内部的节点如何相互连接，即社区的内部结构。
+<img width="283" alt="image" src="https://github.com/nidddo/DataNET-Group-Paper-Reading/assets/96348082/2647542f-8148-46a3-a8c7-fc8e60f902b9">
+编码器目标，模型试图找到一个较低维度的表示，这个表示能够保留原始图中节点的邻接关系，尝试保持网络中节点的社区结构特征。
 
 #### Takeaways
 
