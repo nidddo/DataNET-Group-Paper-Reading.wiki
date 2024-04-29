@@ -168,6 +168,18 @@ $Loss = -\sum_{i \in Y} t_i \log y_i + \lambda_1 \sum_{\omega \in \theta} \omega
 
 文章是硬核的算法类文章。核心亮点有：1、问题发掘独到。对节点结构相似性的缺陷考察准确；2、算法优越。层次地定义了节点结构的相似性，效果较好；3、实验部分优秀。首先对比实验选择很合理，本文正解决了对比实验模型不能解决的问题，其次实验设计很完善，无监督与有监督分别说明了struc2vec不同角度的优越性。
 
+## 2024.4.8
+
+### Liu, F., Yang, C., Li, Z., Gong, D., Ma, R., & Liu, F. (2023). Accou2vec: A Social Bot Detection Model Based on Community Walk. IEEE Transactions on Dependable and Secure Computing.
+介绍人：刘柯兵
+
+#### 主要内容
+
+
+
+#### Takeaways
+
+
 
 ## 2024.4.15
 
