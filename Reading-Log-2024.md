@@ -180,9 +180,13 @@ Accou2vec框架：
 第三步：使用传统的机器学习分类器来预测节点的标签。
 
 DANMF通过最小化两个目标来进行学习和分解：
+
 <img width="268" alt="image" src="https://github.com/nidddo/DataNET-Group-Paper-Reading/assets/96348082/b1e9d25b-9e62-492d-beaf-ef3674960fab">
+
 解码器的目标是通过还原原始邻接矩阵A来学习社区的结构。最小化原始邻接矩阵A和通过非负矩阵分解重构的邻接矩阵之间的差异。这个过程帮助模型捕获社区内部的节点如何相互连接，即社区的内部结构。
+
 <img width="283" alt="image" src="https://github.com/nidddo/DataNET-Group-Paper-Reading/assets/96348082/2647542f-8148-46a3-a8c7-fc8e60f902b9">
+
 编码器目标，模型试图找到一个较低维度的表示，这个表示能够保留原始图中节点的邻接关系，尝试保持网络中节点的社区结构特征。
 
 #### Takeaways
