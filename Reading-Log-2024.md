@@ -171,7 +171,7 @@ $Loss = -\sum_{i \in Y} t_i \log y_i + \lambda_1 \sum_{\omega \in \theta} \omega
 ## 2024.4.8
 
 ### Liu, F., Yang, C., Li, Z., Gong, D., Ma, R., & Liu, F. (2023). Accou2vec: A Social Bot Detection Model Based on Community Walk. IEEE Transactions on Dependable and Secure Computing.
-介绍人：刘柯兵
+介绍人：文雯
 
 #### 主要内容
 
