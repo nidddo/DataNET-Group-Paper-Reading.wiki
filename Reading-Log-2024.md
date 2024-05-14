@@ -240,4 +240,9 @@ DANMF包括：自动编码器与解码器，DANMF首先基于NMF的分解逻辑A
 
 针对复杂网络具体情况，在NMF基础模型上进行巧妙设计，有事半功倍的效果；针对模型设计的损失函数提出合理的参数更新近似计算方式，降低模型的复杂度，保证其可扩展性。
 
+## 2024.5.6
+
+### Fazil M, Sah A K, Abulaish M. Deepsbd: a deep neural network model with attention mechanism for socialbot detection[J]. IEEE Transactions on Information Forensics and Security, 2021, 16: 4211-4223.
+
+介绍人：杜浩然
 
