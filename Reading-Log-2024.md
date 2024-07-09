@@ -281,6 +281,22 @@ __Contributions__
 - 图结构的预处理，对于节点的特征和边的信息是否需要进行sample或者聚合等工作。
 - 拓扑结构和节点特征（本文使用knn代替了节点特征）一定程度上会相互影响，有时候执着于顾全二者信息也许会负优化模型。
 
+## 2024.6.3
+
+### Chris Hays, Zachary Schutzman, Manish Raghavan, Erin Walk, and Philipp Zimmer. Simplistic Collection and Labeling Practices Limit the Utility of Benchmark Datasets for Twitter Bot Detection. Proc. of WWW, 2023.
+
+介绍人：文雯
+
+#### 主要内容
+本文通过实验论证了当前bot detection相关的benchmark数据集的局限性。文章有三个发现（贡献）：
+- 即使仅使用少量特征和浅层决策树，也能在不同的数据集上达到不错的检测效果
+- 单个数据集提供的信息不能泛化到其他数据集
+- 对于一些特定类型的机器人账户，简单的决策规则就可以识别出给定机器人来自哪个数据集
+
+#### Takeaways
+- 第一次在bot detection的文章中看到对benign bot的定义. “Some bots are benign and serve content which is entertaining or directly enhances the accessibility of the site (e.g., by providing captions for otherwise uncaptioned videos on a platform)“
+- 文章给出了关于acc和f1的局限性说明，并且选择了新的指标bal.acc. "When a dataset is not balanced between classes, the accuracy may be misleading since a naive model can achieve a high accuracy by always predicting the majority class." "The F1 score does not incorporate the number of true negatives, i.e., humans correctly labeled as humans, which is potentially misleading in contexts where bots outnumber humans."
+
 
 ## 2024.6.10
 
