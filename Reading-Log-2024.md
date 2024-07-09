@@ -325,6 +325,27 @@ __Contributions__
 
 XGBoost是一种基于boosting增强策略的加法模型，训练时使用前项分布算法贪婪地学习一棵 cart树拟合前t-1棵树的预测值与真实值之间的残差。使用二阶泰勒展开，目标函数加入正则化项、支持并行以及默认缺失值处理等优化。XGBoost的核心原理：如何构建目标函数–>如何优化目标函数–>如何引入树结构到目标函数–>如何找到最优的树结构，通过稀疏性感知算法和用于近似学习的理论上合理的加权分位数草图算法，XGBoost能够使用最少量的资源解决大规模的实际问题。
 
+## 2024.7.1
+
+### Huang, H., Tian, H., Zheng, X., Zhang, X., Zeng, D. D., & Wang, F. Y. (2024). CGNN: A Compatibility-Aware Graph Neural Network for Social Media Bot Detection. IEEE Transactions on Computational Social Systems.
+
+介绍人：文雯
+
+#### 背景
+当前基于GNN的方法难以捕捉社交媒体环境中多样化的邻居偏好，在性能和效率上都存在局限。
+
+#### 主要内容
+本文介绍了一种兼容性感知的图神经网络（CGNN），用于社交机器人的检测。CGNN包括一个高效的特征处理模块，和一个轻量级的兼容性感知GNN编码器，该编码器通过模拟异质兼容性函数来增强模型描述异质邻居关系的能力。
+
+#### edge category prototype network (ECPN)
+学习嵌入向量来表征兼容性，对边的类型进行分类以及决定消息传递的权重
+
+#### message aggregation network (MAN)
+从邻居节点收集信息并更新节点表示
+
+#### Takeaways
+从pairwise-Markov random field的兼容性概念中获得启发，用于bot detection.
+
 
 ## 2024.7.8
 
