@@ -397,7 +397,9 @@ message aggregation network (MAN)：从邻居节点收集信息并更新节点�
 希望将NLP的prompt技术运用到图神经网络当中。prompt有三要素：prompt token（和输入单词/点向量相同格式的向量化prompt信息）; token structure（如何解决图神经中不同token之间的非线性连接形式）; inserting pattern（需要找地方将prompt添加到输入数据中）。
 
 文章提出的prompt图的插入模式:
+
 <img width="297" alt="image" src="https://github.com/user-attachments/assets/c2b74931-dd0b-4e6f-a0bf-661ca8530e5e">
+
 本工作中error bound可以控制得更好，就代表可以更灵活的转换以适应更多样的预训练策略。
 
 #### Takeaways
