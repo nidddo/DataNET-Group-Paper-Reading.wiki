@@ -384,3 +384,21 @@ message aggregation network (MAN)：从邻居节点收集信息并更新节点�
 
 
 通常在解决回归问题的过程中，我们习惯将误差作为参数学习的评判标准，尝试在解空间中寻找最小化误差的最优解，并不会考虑自变量和误差之间的内在关系（i.e., $Cov(X,\mu)$）。而文章考虑了自变量，即“逮捕、定罪、以及定刑”，与误差之间的关系。例如，“逮捕”这个自变量(X)背后可能存在隐藏的潜在变量(Z)，而这个潜在变量与误差无关，仅与自变量有关（i.e., $Cov(X, \mu) \ne 0, Cov(Z, X) \ne 0, Cov(Z, \mu) = 0$），其中，潜在变量Z通过自变量X的差分实现。这个方法（GMM）也是经济学中研究因果关系的常用方法。GMM的思想为数据分析在做回归任务时提供了思路，当回归任务的误差较大或者难以收敛时，我们可以通过潜在变量(Z)考虑误差和自变量之间的关系，并且并不需要对Z的语义赋予解释。
+
+
+
+## 2024.7.30
+
+### Xiangguo Sun, Hong Cheng, Jia Li, Bo Liu, and Jihong Guan. 2023. All in One: Multi-Task Prompting for Graph Neural Networks. In Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '23).
+
+介绍人：文雯
+
+#### 主要内容
+希望将NLP的prompt技术运用到图神经网络当中。prompt有三要素：prompt token（和输入单词/点向量相同格式的向量化prompt信息）; token structure（如何解决图神经中不同token之间的非线性连接形式）; inserting pattern（需要找地方将prompt添加到输入数据中）。
+
+文章提出的prompt图的插入模式:
+<img width="297" alt="image" src="https://github.com/user-attachments/assets/c2b74931-dd0b-4e6f-a0bf-661ca8530e5e">
+本工作中error bound可以控制得更好，就代表可以更灵活的转换以适应更多样的预训练策略。
+
+#### Takeaways
+这个工作从NLP的prompt中获得启发，统一了图神经网络的prompt格式，将节点层面和边层面的任务reformulate到图层面，运用元学习技术形成稳定的prompt，并通过全面的实验验证有效性。
