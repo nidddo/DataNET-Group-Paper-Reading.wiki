@@ -417,13 +417,13 @@ message aggregation network (MAN)：从邻居节点收集信息并更新节点�
 #### 主要内容
 
 
-文章是北大前沿计算研究中心孔雨晴老师关于“人脑思维模式等级制度”的研究。文章假设人类大脑在进行逻辑思考时会调用多个“思维模式（Oracles)”，而不同思维模式具有等级制度的特点，即对于一组思维模式[\{ O_1, O_2, \cdots, O_k \}](tex://\{ O_1, O_2, \cdots, O_k \})，有能力调用思维模式[O_j](tex://O_j)的个体一定可以调用[O_r, r\le j](tex://O_r, r\le j)，而最大能力只能调用思维模式[O_j](tex://O_j)的个体无法调用[O_r, r\ge j](tex://O_r, r\ge j)。为了验证该假设，作者设计了一个“关于同一问题的回答-预测”矩阵，通过对该矩阵使用同余三角化分解，成功提取了思维模式等级制度[\{ O_1, O_2, \cdots, O_k \}](tex://\{ O_1, O_2, \cdots, O_k \})。
+文章是北大前沿计算研究中心孔雨晴老师关于“人脑思维模式等级制度”的研究。文章假设人类大脑在进行逻辑思考时会调用多个“思维模式（Oracles)”，而不同思维模式具有等级制度的特点，即对于一组思维模式 $\{ O_1, O_2, \cdots, O_k \}$ ，有能力调用思维模式 $O_j$ 的个体一定可以调用 $O_r, r\le j$ ，而最大能力只能调用思维模式 $O_j$ 的个体无法调用 $O_r, r\ge j$。为了验证该假设，作者设计了一个“关于同一问题的回答-预测”矩阵，通过对该矩阵使用同余三角化分解，成功提取了思维模式等级制度 $\{ O_1, O_2, \cdots, O_k \}$。
 
 **Dilemmas & Improvements**
 
 
 - 该文章对人脑思考问题的思维过程进行了建模，并通过问卷的形式对四个问题进行了“关于同一问题的回答-预测”矩阵的构建，以此为实验基础，对于“人脑思维模式等级制度”的假设进行了分析和验证。
-- 根据该问题的矩阵分解特性，作者提出了Non-negative Congruence Triangularization (NCT)对形如[M \to W^T \Lambda W](tex://M \to W^T \Lambda W)的分解问题提出了分解策略。
+- 根据该问题的矩阵分解特性，作者提出了Non-negative Congruence Triangularization (NCT)对形如 $M \to W^T \Lambda W$的分解问题提出了分解策略。
 
 #### Takeaways
 
@@ -433,4 +433,4 @@ message aggregation network (MAN)：从邻居节点收集信息并更新节点�
 ### 相关文章 Takeaways：Caucheteux, C., Gramfort, A., and King, J.-R. 2023. Evidence of a predictive coding hierarchy in the human brain listening to speech. Nature Human Behaviour.
 
 - 该文章通过fMRI成像分析对人说话过程中的“大脑结构层次等级制度”进行了建模分析，发现不同的生理结构对应这不同复杂等级的语言行为，可以认为从生理结构的角度为上述文章提供了支撑。
-- 文章将（1）人脑在说话过程中生理结构的活动；和（22）GPT-2在生成语言(NLP Prediction task)的过程中激活层的活动进行了对比。发现了两者之间具有相似之处。
+- 文章将(1).人脑在说话过程中生理结构的活动；和(2).GPT-2在生成语言(NLP Prediction task)的过程中激活层的活动进行了对比。发现了两者之间具有相似之处。
