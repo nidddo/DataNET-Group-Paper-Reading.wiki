@@ -451,3 +451,24 @@ __Steps__
 
 - 该文章通过fMRI成像分析对人说话过程中的“大脑结构层次等级制度”进行了建模分析，发现不同的生理结构对应这不同复杂等级的语言行为，可以认为从生理结构的角度为上述文章提供了支撑。
 - 文章将(1).人脑在说话过程中生理结构的活动；和(2).GPT-2在生成语言(NLP Prediction task)的过程中激活层的活动进行了对比。发现了两者之间具有相似之处。
+
+
+
+## 2024.9.9
+
+
+### Zexi Huang, Arlei Silva, and Ambuj Singh. 2021. A Broader Picture of Random-walk Based Graph Embedding. In Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery & Data Mining (KDD '21). Association for Computing Machinery, New York, NY, USA, 685–695. https://doi.org/10.1145/3447548.3467300
+
+介绍人：文雯
+
+#### 主要内容
+这篇文章可以看成对于基于随机游走的图嵌入问题的一个综述。作者将图嵌入的过程拆解成三个部分：随机游走过程->相似性函数计算->嵌入算法。
+
+- 随机游走过程可以看成一个马尔可夫链。在标准的随机游走过程中，转移概率和边的权重是成比例的。
+
+- 文章中提到了两种基于随机游走的相似性函数：点互信息和自协方差。
+
+- 嵌入算法包括矩阵分解和采样。
+
+#### Takeaways
+对随机游走的方法有了一个大致且全面的了解，在读论文的过程中也引发了如果任务只需要节点本身的属性，图嵌入是无意义的思考。
