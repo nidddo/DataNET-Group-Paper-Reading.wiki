@@ -44,6 +44,27 @@
 #### Takeaways：
 CLIP的贡献在于开创了一种高效、可扩展的自然语言监督方法，通过大规模图像-文本对预训练，显著提升了计算机视觉模型的零样本迁移能力。其创新的对比学习框架和灵活的零样本分类机制为视觉任务提供了新的范式，减少了对昂贵标注数据的依赖。实验结果不仅证明了CLIP在多样化任务中的竞争力，还揭示了自然语言监督在推动通用视觉模型发展中的巨大潜力，为未来的多模态学习研究奠定了基础。
 
+## 2025-1-6
+
+### Huang Z, Tang J, Karir M, et al. Analyzing Corporate Privacy Policies using AI Chatbots[C] // Proceedings of the ACM Internet Measurement Conference (IMC). 2024: 1–11.
+
+汇报人：文雯
+
+### 主要内容  
+本论文提出了一个结合大语言模型（LLM）聊天机器人和网页爬虫的自动化分析流水线，用于对大规模公司隐私政策进行结构化标注和统计分析。传统对隐私政策的分析多依赖人工标注，存在主观性强、耗时长等问题。本文的系统由三部分组成：
+1. 网页爬虫模块  
+基于 Crawlee + Playwright，定位并抓取 Russell 3000 指数公司的网站隐私政策内容。
+2. 结构化注释模块  
+使用 GPT-4 Turbo 结合手动构建的 taxonomy 提取：数据类型（Types）数据收集目的（Purposes）数据处理与保护（Handling）用户权利与控制（Rights）  
+3. 质量控制与数据校验  
+自动剔除幻觉条目；Prompt 多轮优化迭代，确保高质量输出；构建开放可扩展的注释体系。最终构建了 AIPAN-3k 数据集，包含 2529 家公司的隐私政策，生成了超过 130 万条结构化注释。
+
+### 实验验证  
+手动验证标注准确性，和GPT-4 Turbo、LLaMA-3.1、GPT-3.5性能对比
+
+### Takeaways  
+本文首次展示了使用LLM进行隐私政策结构化注释的完整流程，包括抓取、预处理、分段、标注和验证。高精度、可扩展的 pipeline 显著降低了人工成本，为未来政策分析自动化铺平道路。构建的数据集和方法具备可复用性，适用于政策趋势分析、行业对比和风险评估。提供了实践指南和 prompt 示例，便于后续研究者复现和迭代。
+
 ## 2025-2-3
 ### Yang X, Yan M, Pan S, et al. Simple and efficient heterogeneous graph neural network[C]//Proceedings of the AAAI conference on artificial intelligence. 2023, 37(9): 10816-10824.
 
