@@ -119,6 +119,28 @@ SeHGNN的提出为异构图神经网络设计提供了新思路，通过去除�
 #### Takeaways  
 该工作展示了LLM在金融舆情分析领域替代人工标注的潜力。通过设计合理的提示词模板、引入COT推理、多路径采样与软标签蒸馏机制，可在几乎不依赖标注数据的前提下训练出准确且可部署的小模型。尽管其实际应用需考虑伦理风险，但为LLM在人类难以胜任的复杂任务中的应用提供了范式，未来可探索与人类协作或自动化提示调优结合的方向。
 
+## 2025-2-17
+### Kuchhal, Dhruv, Karthik Ramakrishnan, and Frank Li. "Whatcha Lookin'At: Investigating Third-Party Web Content in Popular Android Apps." Proceedings of the 2024 ACM on Internet Measurement Conference. 2024.
+
+汇报人：闵少杰
+
+#### 主要内容  
+研究分析约146.5K款热门Android应用（下载量超10万）如何使用WebView和Custom Tabs显示第三方网页内容，聚焦安全与隐私问题。WebView允许应用控制网页（如执行JavaScript、拦截请求），但易受攻击；CT自2015年起提供更安全的替代方案，利用浏览器隔离上下文。
+通过静态分析处理146.5K个APK，使用JADX解编译识别WebView扩展类，Androguard生成调用图，检测WebView和CT方法调用。发现55.7%应用使用WebView（主要用于广告，46个SDK，约39K应用），20%使用CT（多用于社交媒体，6个SDK，约24K应用），15%两者兼用。
+
+#### 创新点
+
+通过静态（调用图）和动态（Frida拦截、JS注入检测）结合分析，精确识别125个WebView SDK和45个CT SDK，分类其功能（广告、支付、社交等），并量化安全风险（如45%广告应用暴露JS桥接）。
+发现10款top 1K应用用WebView IAB处理第三方链接，揭示独特行为（如Facebook的自动填充、LinkedIn的网络测量），首次系统分析IAB的隐私侵入性（如跟踪、广告注入）。
+验证CT在安全（隔离上下文）、性能（加载速度快2倍）和用户体验（共享浏览器会话）上的优势，提出基于证据的迁移建议，特别针对支付和认证场景。
+
+#### Takeaways
+
+WebView广泛用于广告和支付，但易受攻击（如凭据窃取、恶意JS），开发者应优先将支付和认证SDK迁移至CT，以减少暴露敏感数据风险，如Plaid已成功切换。
+10款热门社交应用用WebView IAB监控和修改第三方内容（支付、广告、网络测量），缺乏用户同意，建议IAB改为CT或设为可选功能以提升隐私保护。
+广告SDK（46个，39K应用）应借鉴Google Ads（2024年起支持CT）加速向CT迁移，利用Safe Browsing等浏览器防御降低恶意广告风险。
+网站可通过检测WebView请求头（如X-Requested-With）提示或限制会话，Android可考虑类似Apple的隐私标签，公开WebView使用情况，激励开发者采用更安全的CT。
+
 ## 2025-3-10
 
 ### Yang Y, Yang R, Peng H, et al. FedACK: Federated adversarial contrastive knowledge distillation for cross-lingual and cross-model social bot detection[C]//Proceedings of the ACM Web Conference 2023. 2023: 1314-1323.
