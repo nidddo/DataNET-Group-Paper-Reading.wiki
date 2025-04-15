@@ -101,7 +101,7 @@ HomoGCL 是一种新的图对比学习（Graph Contrastive Learning, GCL）方�
 * 实验验证：在六个公共基准数据集上的广泛实验和深入分析表明，HomoGCL 在节点分类和节点聚类任务中优于现有的图对比学习模型
 
 ## 2025-1-27
-### ScalO-RAN: Energy-aware Network Intelligence Scaling in Open RAN
+### Maxenti, Stefano, Salvatore D’Oro, Leonardo Bonati, Michele Polese, Antonio Capone, and Tommaso Melodia. “ScalO-RAN: Energy-Aware Network Intelligence Scaling in Open RAN.” arXiv, January 15, 2024.
 
 汇报人：焦骜
 
@@ -186,8 +186,7 @@ WebView广泛用于广告和支付，但易受攻击（如凭据窃取、恶意J
 
 ## 2025-3-3
 
-### Delayed Gradient Averaging: Tolerate the Communication Latency in Federated Learning
-
+### Q. -V. Pham, M. Le, T. Huynh-The, Z. Han and W. -J. Hwang, "Energy-Efficient Federated Learning Over UAV-Enabled Wireless Powered Communications," in IEEE Transactions on Vehicular Technology, vol. 71, no. 5, pp. 4977-4990, May 2022
 汇报人：焦骜
 
 #### 主要内容
@@ -274,7 +273,7 @@ DiffNet++通过将社交网络和兴趣网络作为输入，将社交推荐问�
 该论文提出了一个新颖的神经网络模型，通过建模用户的兴趣和影响扩散过程，在社交推荐任务中取得了较好的性能。该模型在利用社交关系和用户兴趣进行推荐时具有潜在的应用前景。
 
 ## 2025-4-7
-### Accelerating Model Training in Multi-cluster Environments with Consumer-grade GPUs
+### Hwijoon Lim, Juncheol Ye, Sangeetha Abdu Jyothi, and Dongsu Han. 2024. Accelerating Model Training in Multi-cluster Environments with Consumer-grade GPUs. In Proceedings of the ACM SIGCOMM 2024 Conference (ACM SIGCOMM '24). Association for Computing Machinery, New York, NY, USA, 707–720.
 
 汇报人：焦骜
 
