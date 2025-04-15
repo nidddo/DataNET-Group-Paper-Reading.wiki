@@ -84,6 +84,19 @@ CLIP的贡献在于开创了一种高效、可扩展的自然语言监督方法�
 机构扫描贡献近半流量，覆盖全端口，研究和防御需过滤“良性”扫描以聚焦恶意行为。
 高性能工具降低扫描门槛，2024年自定义工具增加，组织可阻断常见工具扫描，但需警惕新工具。
 住宅IP扫描少重复，分布式和垂直扫描增加，防御需转向行为检测和跨主机关联分析。
+## 2025-1-20
+
+### Li, Wen-Zhi, Chang-Dong Wang, Hui Xiong, and Jian-Huang Lai. 2023. “HomoGCL: Rethinking Homophily in Graph Contrastive Learning.” Pp. 1341–52 in Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining. Long Beach CA USA: ACM.
+
+#### 主要内容
+
+HomoGCL 是一种新的图对比学习（Graph Contrastive Learning, GCL）方法，旨在重新思考同质性（Homophily）在图对比学习中的作用。对比学习已经成为图自监督学习中的主流方法，通常遵循“增强-对比”的学习模式。然而，与计算机视觉领域不同，图对比学习即使在没有数据增强的情况下也能表现良好。研究表明，同质性，即“相似吸引相似”的原则，在图对比学习的成功中起到了关键作用
+
+#### 主要贡献
+
+* 系统分析：研究表明，同质性在图对比学习中起到了关键作用，许多最近的图对比学习模型可以看作是隐式利用了图同质性。
+* 新方法：提出了一种新的图对比学习方法 HomoGCL，通过估计邻居节点为正样本的概率，直接利用图同质性。
+* 实验验证：在六个公共基准数据集上的广泛实验和深入分析表明，HomoGCL 在节点分类和节点聚类任务中优于现有的图对比学习模型
 
 ## 2025-2-3
 ### Yang X, Yan M, Pan S, et al. Simple and efficient heterogeneous graph neural network[C]//Proceedings of the AAAI conference on artificial intelligence. 2023, 37(9): 10816-10824.
