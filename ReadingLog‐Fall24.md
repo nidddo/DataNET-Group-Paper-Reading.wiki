@@ -100,6 +100,20 @@ HomoGCL 是一种新的图对比学习（Graph Contrastive Learning, GCL）方�
 * 新方法：提出了一种新的图对比学习方法 HomoGCL，通过估计邻居节点为正样本的概率，直接利用图同质性。
 * 实验验证：在六个公共基准数据集上的广泛实验和深入分析表明，HomoGCL 在节点分类和节点聚类任务中优于现有的图对比学习模型
 
+## 2025-1-27
+### ScalO-RAN: Energy-aware Network Intelligence Scaling in Open RAN
+
+汇报人：焦骜
+
+#### 主要内容
+这篇论文聚焦于Open RAN（O-RAN）架构中的AI应用部署问题，特别是在云化无线接入网络中，如何在满足时延约束的前提下节能高效地调度xApps、rApps和dApps。随着网络功能虚拟化和微服务架构的广泛应用，O-RAN引入了可编程、模块化的控制器（RIC）来运行智能控制算法。然而，论文指出现有的容器编排系统（如Kubernetes）虽能进行资源调度，却无法保证AI控制程序的时延要求，尤其是在资源共享与计算拥堵的情况下。为了解决这一问题，作者提出了ScalO-RAN系统——一个基于优化的控制框架，能在满足应用时延约束的同时最小化能耗，并部署于Open RAN环境中作为rApp运行。
+
+#### 实验验证
+为了验证ScalO-RAN的可行性与优越性，作者不仅通过模拟实验对比了其与OpenShift原生负载均衡和无伸缩策略的性能差异，还在一个真实的Open RAN测试平台上部署了系统原型。实验表明，ScalO-RAN在仅略微牺牲请求接受率的情况下，大幅降低了总能耗和AI应用推理时间。在多个场景中，ScalO-RAN优于其他策略，能够确保时延敏感型任务（如实时控制）优先部署在负载较轻的节点上，而非一味平均分布。在测试中，当请求量较高时，传统负载均衡方案出现显著推理时延违约，而ScalO-RAN则成功将延迟控制在预设阈值内，尤其是在Near-RT RIC需求下表现稳定。
+
+#### Takeaways
+AI应用在O-RAN中的部署不仅是资源分配问题，更是严格的时延控制问题。传统依赖CPU和RAM使用率进行的伸缩策略已不足以满足时延敏感型网络控制需求，而将“推理时延”作为主要约束条件设计的优化框架，能更好服务于5G和未来6G网络中智能化、自主化控制的实际需求。ScalO-RAN作为一个原型系统展示了能耗、部署收益与控制响应时间三者之间的复杂权衡，为构建高效、可控、智能且绿色的下一代无线网络控制平台提供了切实可行的路径，也提示未来需要进一步开发更轻量级、高鲁棒性的实时调度机制，并与RAN slicing、服务质量保障等需求联动优化。
+
 ## 2025-2-3
 ### Yang X, Yan M, Pan S, et al. Simple and efficient heterogeneous graph neural network[C]//Proceedings of the AAAI conference on artificial intelligence. 2023, 37(9): 10816-10824.
 
@@ -170,6 +184,24 @@ WebView广泛用于广告和支付，但易受攻击（如凭据窃取、恶意J
 - 推荐阶段，HGRec算法使用超图顶点排序策略查询最合适的代码评审者。
 - 实验结果表明，所提算法推荐准确率显著优于该领域其他算法；并且能够使得推荐的结果相对分散，缓解被推荐者的评审工作负荷。
 
+## 2025-3-3
+
+### Delayed Gradient Averaging: Tolerate the Communication Latency in Federated Learning
+
+汇报人：焦骜
+
+#### 主要内容
+本文聚焦于联邦学习（Federated Learning）中的通信延迟问题。尽管带宽受限问题已通过压缩和量化技术取得进展，但通信延迟作为一种不可避免的物理瓶颈（例如无线连接和地理分布造成的长距离传输）仍显著影响联邦学习的效率。作者指出传统的FedAvg算法在高延迟条件下效率大幅下降，因此提出了一种名为Delayed Gradient Averaging (DGA) 的方法，通过将梯度平均操作延迟到未来的某一轮进行，从而使通信过程与本地计算可以并行。这种方式能有效“隐藏”通信开销，提升训练系统在高延迟环境下的可扩展性和效率。
+
+#### 创新点
+文章的核心创新在于将延迟同步机制正式建模，并通过引入梯度修正项确保全局一致性，从而在不牺牲模型收敛性的前提下显著提高运行速度。与以往的异步或同步方法不同，DGA打破了同步平均导致的停滞瓶颈，在通信过程中继续允许本地模型更新，并在合适的时机统一纠正偏差。理论上，DGA在合理延迟（D）的前提下可保持与FedAvg相同的收敛速度，甚至通过引入动量项进一步增强了稳定性。此外，作者对比了DGA与FedAvg、异步SGD和SVRG等方法的区别，强调DGA是专为延迟容忍设计的优化算法，不依赖于全局一致的快照或中心化调度。
+
+#### 实验验证
+为验证DGA的有效性，作者在CIFAR-10、ImageNet和Shakespeare等数据集上进行了大量实验，涵盖IID与non-IID分布。在模拟网络延迟（最高达5秒）以及真实环境中（16节点的Raspberry Pi集群），DGA均显示出显著的加速效果。在1秒延迟条件下，DGA相较FedAvg最高获得4倍加速，而在真实无线环境下（如不同楼层或建筑之间），FedAvg的训练速度急剧下降，而DGA保持稳定。特别是在non-IID任务中，FedAvg在增大本地轮数K来掩盖延迟时会牺牲模型精度，而DGA则通过延迟平均避免了频繁通信与性能下降之间的矛盾，兼顾了收敛速度与模型准确率。
+
+#### Takeaways
+在联邦学习中，高通信延迟是一个比带宽更难优化的问题，而DGA提供了一种可行的算法设计思路——即通过通信与计算的流水线并行掩盖通信开销。这一理念不仅提升了联邦学习在边缘环境中的实用性，也为构建高效、容错、可扩展的分布式学习系统提供了新方向。未来可探索DGA与压缩技术的结合、更高维延迟建模、更轻量级的实现方式，以适应资源受限设备的部署需求。此外，DGA也提示我们在设计联邦算法时，应更多考虑通信本身的物理性质与异步容忍机制，而非一味追求同步式的“精确一致性”。
+
 ## 2025-3-10
 
 ### Yang Y, Yang R, Peng H, et al. FedACK: Federated adversarial contrastive knowledge distillation for cross-lingual and cross-model social bot detection[C]//Proceedings of the ACM Web Conference 2023. 2023: 1314-1323.
@@ -225,7 +257,7 @@ NeuGraph 通过将 GNN 层划分为四阶段 SAGA-NN 模型，成功地在 DL �
 平台可通过关键词过滤（如“giveaway”“hurry”）和QR码检测，快速识别并下架诈骗内容，Twitter和YouTube应优先处理高订阅频道的异常行为。
 区块链分析需改进以追踪混币和未标记地址，提升追责能力，减少诈骗者匿名性。
 
-##2025-3-31
+## 2025-3-31
 ### Wu, Le, Junwei Li, Peijie Sun, Richang Hong, Yong Ge, and Meng Wang. 2022. “DiffNet++: A Neural Influence and Interest Diffusion Network for Social Recommendation.” IEEE Transactions on Knowledge and Data Engineering 34(10):4753–66. doi: 10.1109/TKDE.2020.3048414.
 
 汇报人：黄妮朵
@@ -240,3 +272,17 @@ DiffNet++通过将社交网络和兴趣网络作为输入，将社交推荐问�
 
 #### Takeaways
 该论文提出了一个新颖的神经网络模型，通过建模用户的兴趣和影响扩散过程，在社交推荐任务中取得了较好的性能。该模型在利用社交关系和用户兴趣进行推荐时具有潜在的应用前景。
+
+## 2025-4-7
+### Accelerating Model Training in Multi-cluster Environments with Consumer-grade GPUs
+
+汇报人：焦骜
+
+#### 主要内容
+这篇文章主要内容是如何在消费者级GPU构成的多集群（multi-cluster）环境中高效训练深度学习模型，尤其是在跨集群通过WAN连接、网络带宽波动且受限的场景下。现有方法如PyTorch DDP和BytePS等主要面向数据中心环境，无法适应消费级GPU与窄带宽WAN构成的异构系统，导致严重的GPU空闲、训练延迟以及资源浪费。为此，作者提出了StellaTrain，一个端到端的分布式训练框架，旨在通过多种系统优化与智能调度策略，最小化time-to-accuracy (TTA)，即达到目标精度所需的训练时间。
+
+#### 创新点
+StellaTrain最显著的创新在于将压缩率、批量大小和训练层延迟（partial staleness）进行联合优化，并设计了一个基于CPU的稀疏优化器和缓存感知压缩器，显著减少了通信和计算时间。尤其是优先级调度机制：考虑到深度模型前层的梯度虽然最后计算但在下一轮最先使用，StellaTrain基于EDF算法优先收集这些层的梯度，最大化forward启动效率；与此同时，系统容忍部分层使用前一轮的参数（即允许bounded staleness），从而构建了一个流水线并行的训练结构。在训练配置上，StellaTrain结合贝叶斯优化与Nelder-Mead算法，动态调整每台设备的批量大小和压缩率，充分适应实时带宽变化，整体调度由一个中央控制器执行。
+
+#### Takeaways
+在资源受限的异构环境下训练大模型，不应盲目追求GPU使用率或压缩比，而应在“收敛速度×迭代速度”这个乘积空间内做整体优化。StellaTrain展示了一种高度系统化的范式：结合硬件异构性、网络限制、模型特性和系统调度进行端到端协同设计，不仅实现了成本-效率-性能三者平衡，也为联邦学习、边缘训练等低资源场景提供了通用参考。未来可进一步探索其在实际分布式平台（如FL、边缘云）中的落地部署，并将其优化器策略集成到主流训练框架中，真正服务于非企业级的开源训练需求。
