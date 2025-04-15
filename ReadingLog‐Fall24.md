@@ -88,6 +88,8 @@ CLIP的贡献在于开创了一种高效、可扩展的自然语言监督方法�
 
 ### Li, Wen-Zhi, Chang-Dong Wang, Hui Xiong, and Jian-Huang Lai. 2023. “HomoGCL: Rethinking Homophily in Graph Contrastive Learning.” Pp. 1341–52 in Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining. Long Beach CA USA: ACM.
 
+汇报人：黄妮朵
+
 #### 主要内容
 
 HomoGCL 是一种新的图对比学习（Graph Contrastive Learning, GCL）方法，旨在重新思考同质性（Homophily）在图对比学习中的作用。对比学习已经成为图自监督学习中的主流方法，通常遵循“增强-对比”的学习模式。然而，与计算机视觉领域不同，图对比学习即使在没有数据增强的情况下也能表现良好。研究表明，同质性，即“相似吸引相似”的原则，在图对比学习的成功中起到了关键作用
@@ -153,6 +155,20 @@ WebView广泛用于广告和支付，但易受攻击（如凭据窃取、恶意J
 10款热门社交应用用WebView IAB监控和修改第三方内容（支付、广告、网络测量），缺乏用户同意，建议IAB改为CT或设为可选功能以提升隐私保护。
 广告SDK（46个，39K应用）应借鉴Google Ads（2024年起支持CT）加速向CT迁移，利用Safe Browsing等浏览器防御降低恶意广告风险。
 网站可通过检测WebView请求头（如X-Requested-With）提示或限制会话，Android可考虑类似Apple的隐私标签，公开WebView使用情况，激励开发者采用更安全的CT。
+## 2025-2-24
+
+### Rong, Guoping, Yifan Zhang, Lanxin Yang, Fuli Zhang, Hongyu Kuang, and He Zhang. 2022. “Modeling Review History for Reviewer Recommendation: A Hypergraph Approach.” Pp. 1381–92 in Proceedings of the 44th International Conference on Software Engineering. Pittsburgh Pennsylvania: ACM.
+
+汇报人：黄妮朵
+
+#### 主要内容
+
+本文开创性地使用超图（hypergraph）对评审历史进行建模，提出了一种基于超图的代码评审者推荐算法（HGRec）。
+
+- 作为普通图的拓展，超图中的超边能够同时连接数个顶点，因此能够更自然地描述代码合入请求、代码作者和评审者之间的高阶关系。
+- 在构图阶段，HGRec算法对代码评审者专业能力和社交活动等因素建模，并能够自然地描述了多位评审者协同评审的情况。
+- 推荐阶段，HGRec算法使用超图顶点排序策略查询最合适的代码评审者。
+- 实验结果表明，所提算法推荐准确率显著优于该领域其他算法；并且能够使得推荐的结果相对分散，缓解被推荐者的评审工作负荷。
 
 ## 2025-3-10
 
@@ -208,3 +224,19 @@ NeuGraph 通过将 GNN 层划分为四阶段 SAGA-NN 模型，成功地在 DL �
 中心化交易所是支付主要来源（58%），应加强用户教育和交易监控，降低受害风险。
 平台可通过关键词过滤（如“giveaway”“hurry”）和QR码检测，快速识别并下架诈骗内容，Twitter和YouTube应优先处理高订阅频道的异常行为。
 区块链分析需改进以追踪混币和未标记地址，提升追责能力，减少诈骗者匿名性。
+
+##2025-3-31
+### Wu, Le, Junwei Li, Peijie Sun, Richang Hong, Yong Ge, and Meng Wang. 2022. “DiffNet++: A Neural Influence and Interest Diffusion Network for Social Recommendation.” IEEE Transactions on Knowledge and Data Engineering 34(10):4753–66. doi: 10.1109/TKDE.2020.3048414.
+
+汇报人：黄妮朵
+
+#### 主要内容
+
+为了解决这个问题，作者们在之前的研究中提出了一个名为DiffNet的神经网络模型，用于社交推荐。DiffNet通过为每个用户建模递归的社交扩散过程，捕捉了高阶社交网络中隐藏的影响扩散过程，从而提升了推荐性能。然而，作者们认为仅仅建模社交网络中的影响扩散过程会忽视用户-物品兴趣网络中隐藏的潜在协同兴趣。因此，在本文中，他们提出了DiffNet++，它是DiffNet的改进算法，可以在一个统一的框架中建模神经影响扩散和兴趣扩散。
+
+#### 创新机制
+DiffNet++通过将社交网络和兴趣网络作为输入，将社交推荐问题重新定义为一个异构图的问题。它从三个方面迭代地聚合每个用户的嵌入，包括用户的先前嵌入、社交网络中社交邻居的影响聚合以及用户-物品兴趣网络中物品邻居的兴趣聚合。此外，作者们设计了一个多层注意力网络，学习如何从这三个方面有针对性地聚合用户嵌入。通过在四个真实世界数据集上进行广泛的实验，作者们验证了所提出模型的有效性。
+
+
+#### Takeaways
+该论文提出了一个新颖的神经网络模型，通过建模用户的兴趣和影响扩散过程，在社交推荐任务中取得了较好的性能。该模型在利用社交关系和用户兴趣进行推荐时具有潜在的应用前景。
