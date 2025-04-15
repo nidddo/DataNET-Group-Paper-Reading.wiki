@@ -81,6 +81,24 @@ CLIP的贡献在于开创了一种高效、可扩展的自然语言监督方法�
 #### Takeaways：
 SeHGNN的提出为异构图神经网络设计提供了新思路，通过去除冗余的邻居注意力机制、采用单层结构和长元路径，显著降低了计算复杂度，同时保持甚至提升了模型性能。这种简化和优化的设计理念对未来的图神经网络研究具有启发意义。
 
+## 2025-2-10
+### Xiang Deng, Vasilisa Bashlovkina, Feng Han, Simon Baumgartner, and Michael Bendersky. 2023. What do LLMs Know about Financial Markets? A Case Study on Reddit Market Sentiment Analysis. In Companion Proceedings of the ACM Web Conference 2023 (WWW '23 Companion).
+
+汇报人：文雯
+
+### 主要内容  
+本研究探讨了使用大语言模型（LLM）辅助金融市场情绪分析的可行性。作者关注Reddit平台上用户对公司股票的看法（bullish/bearish/neutral），由于该任务既需要金融知识又需理解网络语言，人工标注困难且一致性低。为减少人工依赖，作者提出先用GPT-3或PaLM等LLM基于少量示例进行in-context learning，通过Chain-of-Thought推理和多路径采样生成更稳定的弱标签，再将这些标签用于训练轻量级学生模型（如Charformer）。
+
+### 实验验证  
+作者在Reddit和FiQA数据集上进行了广泛实验，结果表明：
+- LLM生成的标签精度较高，通过多路径生成+多数投票可提升一致性；
+- 将多个推理路径的预测聚合为软标签，并使用回归损失进行蒸馏，优于传统分类损失；
+- 学生模型（CF-Distilled PaLM）在Reddit测试集上的表现优于FinBERT等监督学习模型；
+- 尽管Reddit样本更长、噪声更大，但蒸馏模型仍能良好泛化到其他数据集。
+
+### Takeaways  
+该工作展示了LLM在金融舆情分析领域替代人工标注的潜力。通过设计合理的提示词模板、引入COT推理、多路径采样与软标签蒸馏机制，可在几乎不依赖标注数据的前提下训练出准确且可部署的小模型。尽管其实际应用需考虑伦理风险，但为LLM在人类难以胜任的复杂任务中的应用提供了范式，未来可探索与人类协作或自动化提示调优结合的方向。
+
 ## 2025-3-10
 
 ### Yang Y, Yang R, Peng H, et al. FedACK: Federated adversarial contrastive knowledge distillation for cross-lingual and cross-model social bot detection[C]//Proceedings of the ACM Web Conference 2023. 2023: 1314-1323.
