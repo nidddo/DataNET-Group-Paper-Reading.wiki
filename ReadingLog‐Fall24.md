@@ -324,7 +324,7 @@ StellaTrain最显著的创新在于将压缩率、批量大小和训练层延迟
 从信息瓶颈的角度出发，结合用户偏好信息和HSIC方法，可以有效地学习到既简洁又有用的社交结构。 ￼
 GBSR框架具有模型无关性，可与多种图神经网络推荐模型结合，提升其性能。 ￼
 
-## 2025-4-21
+## 2025-4-28
 ### David M. J. Lazer et al. ,The science of fake news.Science359,1094-1096(2018).DOI:[10.1126/science.aao2998](https://doi.org/10.1126/science.aao2998)
 
 汇报人：闵少杰
