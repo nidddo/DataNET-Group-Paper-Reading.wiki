@@ -361,3 +361,16 @@ GBSR框架具有模型无关性，可与多种图神经网络推荐模型结合�
 #### Takeaways
 AI编程助手的使用门槛较低、提升效率显著，但仍存在可用性短板。大多数用户并非因工具弱智而放弃使用，而是因为它“不够懂我”。只要增强用户控制力、提升上下文理解和支持细化需求，就有望让AI编程助手真正成为可靠的“第二编程大脑”。该研究为未来设计更高适配性的智能开发工具提供了关键实证依据。
 
+## 2025-5-26
+### Juncai Liu, Jessie Hui Wang, and Yimin Jiang. 2023. Janus: A Unified Distributed Training Framework for Sparse Mixture-of-Experts Models. In Proceedings of the ACM SIGCOMM 2023 Conference (ACM SIGCOMM '23).
+汇报人：文雯
+
+#### 主要内容
+这篇文章主要介绍的是一个针对稀疏混合专家模型的统一分布式训练框架。传统MoE训练采用“专家中心”范式，频繁 All-to-All 导致巨额跨机通信与链路瓶颈。Janus 引入“数据中心”范式：保持 token 就地，把所需专家按需异步 pull 到本地；通信模式由 Janus Task Queue 统一调度。框架通过收益比 R 在启动时为每个 MoE 块自动选择数据中心或专家中心，并配合信用缓冲、层级缓存、拓扑感知优先级和预取，最大化 NVLink / PCIe / RDMA 带宽利用。
+
+#### 创新点
+- 异步 pull-based 调度：Janus Task Queue + 信用缓冲区，实现“拉一次算一次”的流水式计算通信重叠。
+- 层级 & 拓扑感知调度：机内缓存复用、错开顺序 NVLink 拉取、PCIe-switch 感知复制，消除冗余流量并均衡链路负载。
+
+#### Takeaways
+当专家参数体积远小于路由 token 激活量时，数据中心范式能大幅降低跨机通信。异步＋分层调度可将计算与通信深度重叠，并充分利用机内高速互连。
