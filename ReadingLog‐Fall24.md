@@ -374,3 +374,23 @@ AI编程助手的使用门槛较低、提升效率显著，但仍存在可用性
 
 #### Takeaways
 当专家参数体积远小于路由 token 激活量时，数据中心范式能大幅降低跨机通信。异步＋分层调度可将计算与通信深度重叠，并充分利用机内高速互连。
+
+
+
+## 2025-6-3
+### Zhiwei Liu, Xin Zhang, Kailai Yang, Qianqian Xie, Jimin Huang, and Sophia Ananiadou. 2025. FMDLlama: Financial Misinformation Detection Based on Large Language Models. In Companion Proceedings of the ACM on Web Conference 2025 (WWW '25). Association for Computing Machinery, New York, NY, USA, 1153–1157. https://doi.org/10.1145/3701716.3715599
+汇报人：闵少杰
+
+#### 主要内容
+
+本文首次提出了面向金融领域的虚假信息检测大模型系统FMDLlama。研究背景：金融信息的准确性直接影响市场稳定与投资决策，因此金融虚假信息的自动检测具有实践价值。然而，目前主流方法多为传统深度学习模型，尚未充分发挥大语言模型的潜力。作者通过构建专门的金融虚假信息多任务指令数据集（FMDID），以及配套的评估基准（FMD-B），首次实现了金融领域特定大模型的微调与评测。实验结果表明，FMDLlama显著超过现有开源LLMs及OpenAI闭源模型，尤其在长文本理解与推理生成任务中表现突出，展现了领域专属指令微调的优越性。
+
+
+#### 创新点
+1. 专属金融虚假信息指令数据集（FMDID）的构建：作者从FinFact和FinGuard两个数据源出发，设计任务模板并转换为指令数据，首创适用于LLM微调的多任务指令数据集，涵盖判断新闻真假及生成理由两个任务类型，为后续模型训练与扩展提供基础。
+2. FMDLlama模型研发与多任务训练策略：在Llama2和Llama3.1基础上，构建了FMDLlama2与FMDLlama3，通过多任务指令微调实现分类与解释任务统一训练，展现了领域微调策略在理解长文本、推理逻辑上的显著提升。
+3. 全面评估基准FMD-B发布：作者提出首个专用于金融领域的多任务大模型评估Baseline，该Baseline涵盖分类准确率、生成质量（ROUGE/BERTScore）等指标。实验表明：FMDLlama在FinFact复杂任务上取得领先成绩，在FinGuard简单分类中与RoBERTa等持平或更优，全面验证其适用性和优越性。
+
+#### Takeaways
+本文验证了在金融虚假信息检测任务中，领域专属指令微调的大语言模型具有明显优势。只需少量高质量的领域数据，即可显著提升模型对复杂金融文本的理解与逻辑推理能力。该研究为垂直领域（如金融、医疗、气候）的信息可信度评估提供了低成本、高性能的模型训练范例，也启发研究人员在未来领域特定的AI系统研发中，需要更加注重微调数据构建与评测体系完善，以实现模型的快速落地与规模化应用。
+
