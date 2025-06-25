@@ -407,3 +407,19 @@ PromSec首次提出将安全性与功能性作为联合优化目标，通过gGAN
 
 #### Takeaways
 不能盲信大语言模型默认输出的代码，尤其是涉及系统调用、输入处理等安全敏感任务。提示词的设计在生成安全代码中起决定性作用，PromSec为此提供了可迁移、低成本、高性能的解决方案，凸显了图结构与对比学习在代码生成安全性保障中的巨大潜力。
+
+## 2025-6-25
+
+### Xuewu Jiao, Weibin Li, Xinxuan Wu, Wei Hu, Miao Li, Jiang Bian, Siming Dai, Xinsheng Luo, Mingqing Hu, Zhengjie Huang, Danlei Feng, Junchao Yang, Shikun Feng, Haoyi Xiong, Dianhai Yu, Shuanglong Li, Jingzhou He, Yanjun Ma, and Lin Liu. 2023. PGLBox: Multi-GPU Graph Learning Framework for Web-Scale Recommendation. In Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '23). Association for Computing Machinery, New York, NY, USA, 4262–4272. https://doi.org/10.1145/3580305.3599885
+汇报人：杜浩然
+
+#### 主要内容
+PGLBox 是一个基于 PaddlePaddle（百度开源的深度学习框架） 的多 GPU 图学习框架，面向亿级节点、百亿级边的 Web 规模推荐场景。它通过三级分层存储（HBM、内存 MEM、SSD）管理图结构与稀疏嵌入，采用异步三阶段流水线（子图采样 → 拉取与更新嵌入 → GNN 训练）并行隐藏 I/O 与计算延迟，同时引入元路径切分的子图采样策略，以高效训练深度 GNN 模型。实验证明，在 8×A100 服务器上，PGLBox 在保证准确率的前提下，相较于百度自研 40 节点 MPI CPU 集群，可实现 14× 加速。
+
+#### 创新点
+1. 层次化存储设计：将高频邻居列表存于 HBM，稀疏嵌入置于 SSD，MEM 作为缓存桥接，平衡读写压力与存储带宽
+2. 异步三阶段流水线与 Work-Stealing：子图采样、嵌入 I/O 与 GPU 训练并行调度，通过工作窃取机制最大化硬件资源利用
+3. 改良 Fisher-Yates + 元路径切分采样：在保证随机性的同时，通过元路径分片降低单次采样峰值内存占用，支持更大图规模
+
+#### Takeaways
+将不同热点数据（邻居列表、稀疏嵌入）分别置于 HBM、DRAM 缓存和 SSD 上，并通过软件层做智能调度，能显著减轻 GPU 显存压力、平衡带宽与容量需求。PGLBox 从硬件（存储层次、互连拓扑）、软件（采样、调度）到算法（GNN 前向/反向）整体协同设计，展示了系统视角对极限性能优化的重要性。GPU 研究者在攻关单一算子性能时，也应关注端到端瓶颈、跨层次协作与调度策略。
